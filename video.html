@@ -131,6 +131,35 @@ body {
   box-shadow: 0 4px 20px rgba(5,31,78,0.15);
 }
 
+/* ── Player stage: the video at full size above the notes (Dec 2026) ── */
+.stage { background: #031440; padding: 24px 28px 18px; }
+.stage[hidden] { display: none; }
+.stage-inner { max-width: min(1280px, calc((100vh - 300px) * 16 / 9)); min-width: min(100%, 640px); margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.stage-frame { position: relative; aspect-ratio: 16/9; width: 100%; background: #000; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.45); }
+.stage-frame video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; outline: none; }
+.stage-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; color: #fff; }
+.stage-title { font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 700; text-wrap: balance; }
+.stage-dur { font-size: 13px; color: rgba(255,255,255,0.5); }
+.stage-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.stage-bar .grp { display: flex; gap: 4px; align-items: center; }
+.stage-bar .lbl { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-right: 4px; }
+.sbtn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: rgba(255,255,255,0.85);
+  font: 600 12px Inter, system-ui, sans-serif; padding: 6px 11px; border-radius: 7px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.sbtn:hover { background: rgba(255,255,255,0.16); }
+.sbtn.on { background: var(--green); border-color: var(--green); color: var(--navy); }
+.stage-bar .spacer { flex: 1; }
+.stage-note { font-size: 12px; color: rgba(255,255,255,0.55); }
+.stage-note button { background: none; border: none; color: var(--green); font: inherit; cursor: pointer; text-decoration: underline; padding: 0; }
+.chapters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.chap { flex: none; text-align: left; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 9px;
+  padding: 7px 12px; color: rgba(255,255,255,0.8); cursor: pointer; font: 500 12px Inter, system-ui, sans-serif; }
+.chap b { display: block; font-weight: 600; color: var(--green); font-variant-numeric: tabular-nums; font-size: 11px; }
+.chap.on { background: rgba(46,204,113,0.16); border-color: var(--green); color: #fff; }
+.keys { font-size: 11px; color: rgba(255,255,255,0.35); }
+.keys kbd { font: 600 10px Inter, sans-serif; border: 1px solid rgba(255,255,255,0.25); border-radius: 4px; padding: 1px 5px; color: rgba(255,255,255,0.6); }
+@media (max-width: 860px) { .stage { padding: 12px 0 14px; } .stage-head, .stage-bar, .chapters { padding: 0 16px; } .stage-frame { border-radius: 0; } .keys { display: none; } }
+
 /* ── Video player section ── */
 .video-section {
   background: var(--surface);
@@ -544,6 +573,8 @@ body {
   <span class="breadcrumb-current" id="bc-title">…</span>
 </div>
 
+<!-- ── Player stage ── -->
+<section class="stage" id="stage" hidden></section>
 <!-- ── Main layout ── -->
 <div class="video-layout" id="video-layout">
   <div class="loading-msg"><span class="spinner"></span> Loading…</div>
@@ -1115,11 +1146,8 @@ body {
 
     function showVideoPlayer(src) {
       videoSection.innerHTML = '';
-      const vid = document.createElement('video');
-      vid.src = src;
-      vid.controls = true;
-      vid.preload = 'metadata';
-      videoSection.appendChild(vid);
+      mountStage(src, video, videoId, canvas);
+      canvas.style.display = 'none';   // the stage shows the video; the thumbnail becomes its poster
       if (token) {
         const bar = document.createElement('div');
         bar.className = 'video-replace-bar';
@@ -1470,7 +1498,84 @@ body {
     // ── Draw canvas thumbnail (after fonts load) ──
     await document.fonts.ready;
     drawThumbnail(canvas, video);
+    if (stageVideo && !stageVideo.poster) { try { stageVideo.poster = canvas.toDataURL('image/jpeg', 0.92); } catch {} }
   }
+
+  // ── Player stage ──────────────────────────────────────────────
+  // Native <video> controls (Safari/macOS uses the same engine as QuickTime: full-quality, AirPlay, PiP),
+  // shown at up to 1280 px wide; speed, chapters (videos.json "chapters": [{"t": seconds, "title": "…"}]),
+  // keyboard shortcuts, ?t=<seconds> deep links and resume-where-you-left-off.
+  let stageVideo = null;
+  function fmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+  function mountStage(src, v, videoId, canvas) {
+    const stage = document.getElementById('stage');
+    const chapters = Array.isArray(v.chapters) ? v.chapters.filter(c => typeof c.t === 'number') : [];
+    stage.innerHTML = `
+      <div class="stage-inner">
+        <div class="stage-head"><div class="stage-title">${esc(v.title)}</div><div class="stage-dur">${esc(v.duration_label)}</div></div>
+        <div class="stage-frame"><video controls playsinline preload="metadata"></video></div>
+        <div class="stage-bar">
+          <div class="grp"><span class="lbl">Speed</span>${[1, 1.25, 1.5, 2].map(r => `<button class="sbtn${r === 1 ? ' on' : ''}" data-rate="${r}">${r}×</button>`).join('')}</div>
+          <div class="grp"><button class="sbtn" data-jump="-10">↺ 10s</button><button class="sbtn" data-jump="10">10s ↻</button><button class="sbtn" data-full>⛶ Full screen</button></div>
+          <span class="stage-note" id="stage-note"></span>
+          <span class="spacer"></span>
+          <span class="keys"><kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> 5s · <kbd>F</kbd> full screen · <kbd>M</kbd> mute</span>
+        </div>
+        ${chapters.length ? `<div class="chapters">${chapters.map((c, i) => `<button class="chap" data-i="${i}"><b>${fmt(c.t)}</b>${esc(c.title)}</button>`).join('')}</div>` : ''}
+      </div>`;
+    stage.hidden = false;
+    const vid = stage.querySelector('video');
+    stageVideo = vid;
+    vid.src = src;
+
+    const key = 'doit_video_pos_' + videoId;
+    const note = stage.querySelector('#stage-note');
+    const startAt = Number(new URLSearchParams(location.search).get('t')) || 0;
+    vid.addEventListener('loadedmetadata', () => {
+      let saved = 0;
+      try { saved = Number(localStorage.getItem(key)) || 0; } catch {}
+      if (startAt) vid.currentTime = startAt;
+      else if (saved > 5 && saved < vid.duration - 10) {
+        vid.currentTime = saved;
+        note.innerHTML = `Resumed at ${fmt(saved)} · <button type="button">Start over</button>`;
+        note.querySelector('button').onclick = () => { vid.currentTime = 0; note.textContent = ''; vid.play(); };
+      }
+    }, { once: true });
+    let lastSave = 0;
+    vid.addEventListener('timeupdate', () => {
+      if (Date.now() - lastSave > 2000) { lastSave = Date.now(); try { localStorage.setItem(key, String(vid.ended ? 0 : vid.currentTime)); } catch {} }
+      if (chapters.length) {
+        let cur = 0; chapters.forEach((c, i) => { if (vid.currentTime >= c.t) cur = i; });
+        stage.querySelectorAll('.chap').forEach((b, i) => b.classList.toggle('on', i === cur));
+      }
+    });
+    vid.addEventListener('ended', () => { try { localStorage.removeItem(key); } catch {} });
+
+    stage.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => {
+      vid.playbackRate = Number(b.dataset.rate);
+      stage.querySelectorAll('[data-rate]').forEach(x => x.classList.toggle('on', x === b));
+    });
+    stage.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { vid.currentTime = Math.max(0, vid.currentTime + Number(b.dataset.jump)); });
+    stage.querySelector('[data-full]').onclick = () => fullscreen(vid);
+    stage.querySelectorAll('.chap').forEach(b => b.onclick = () => { vid.currentTime = chapters[Number(b.dataset.i)].t; vid.play(); });
+  }
+  function fullscreen(vid) {
+    if (document.fullscreenElement) return document.exitFullscreen();
+    if (vid.requestFullscreen) vid.requestFullscreen(); else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
+  }
+  document.addEventListener('keydown', (e) => {
+    const vid = stageVideo;
+    if (!vid || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    const k = e.key.toLowerCase();
+    if (k === ' ' || k === 'k') { if (e.target === vid) return; e.preventDefault(); vid.paused ? vid.play() : vid.pause(); }
+    else if (k === 'arrowleft' && e.target !== vid) { e.preventDefault(); vid.currentTime = Math.max(0, vid.currentTime - 5); }
+    else if (k === 'arrowright' && e.target !== vid) { e.preventDefault(); vid.currentTime += 5; }
+    else if (k === 'j') vid.currentTime = Math.max(0, vid.currentTime - 10);
+    else if (k === 'l') vid.currentTime += 10;
+    else if (k === 'f') { e.preventDefault(); fullscreen(vid); }
+    else if (k === 'm') vid.muted = !vid.muted;
+  });
 
   function esc(str) {
     return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
