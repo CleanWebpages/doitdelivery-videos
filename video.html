@@ -708,9 +708,8 @@ body {
     showLogin();
   });
 
-  if (!token) { showLogin(); return; }
-  hideLogin();
-  initApp();
+  // Start-up runs at the end of this script: returning here when signed out left the
+  // let/const declarations below uninitialized, so signing in then threw (stageVideo, ROLE_CONFIG).
 
   // ── Role config ────────────────────────────────────────────────
   const ROLE_CONFIG = {
@@ -1581,6 +1580,8 @@ body {
     return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
+  if (!token) showLogin();
+  else { hideLogin(); initApp(); }
 })();
 </script>
 </body>
