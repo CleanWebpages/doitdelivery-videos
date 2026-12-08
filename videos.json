@@ -588,6 +588,30 @@
       "description": "Audit trails, GPS review, and operational analytics",
       "videos": [
         {
+          "id": "demo-jag-route-integrity",
+          "title": "Route Integrity for Pharmacy Groups",
+          "description": "Locked routes, a driver's reason behind every deviation, dispatch decisions on each flag, the route audit and the 25-store group view: only approved miles reach the invoice.",
+          "roles": ["pharmacy"],
+          "type": "feature",
+          "duration_label": "2:46",
+          "duration_sec": 166,
+          "status": "planned",
+          "thumbnail_url": "",
+          "video_url": "",
+          "chapters": [
+            {"t": 0, "title": "Intro"},
+            {"t": 4.3, "title": "The problem"},
+            {"t": 22.3, "title": "The standing route"},
+            {"t": 46.8, "title": "The driver's night"},
+            {"t": 69.0, "title": "Flags, live"},
+            {"t": 82.9, "title": "Dispatch decides"},
+            {"t": 94.5, "title": "The audit"},
+            {"t": 119.7, "title": "Who adds miles"},
+            {"t": 134.7, "title": "Twenty-five stores"},
+            {"t": 151.8, "title": "Close"}
+          ]
+        },
+        {
           "id": "feat-route-audit",
           "title": "Route Audit Trail",
           "description": "Reviewing the full audit log for a completed route: stops, timestamps, exceptions.",
