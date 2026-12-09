@@ -589,7 +589,7 @@
       "videos": [
         {
           "id": "demo-jag-route-integrity",
-          "title": "Route Integrity for Pharmacy Groups",
+          "title": "Route Integrity for Pharmacy Groups (Dec 8 cut, reviewed by Matt and Eric)",
           "description": "Locked routes, a driver's reason behind every deviation, dispatch decisions on each flag, the route audit and the 25-store group view: only approved miles reach the invoice.",
           "roles": ["pharmacy"],
           "type": "feature",
