@@ -588,6 +588,31 @@
       "description": "Audit trails, GPS review, and operational analytics",
       "videos": [
         {
+          "id": "demo-jag-route-integrity-v7",
+          "title": "Route Integrity for Pharmacy Groups",
+          "description": "Locked routes, a driver's reason behind every deviation, dispatch decisions on each flag, the route audit, GPS-checked wait time and the 25-store group view: only approved miles and verified wait reach the invoice.",
+          "roles": ["pharmacy"],
+          "type": "feature",
+          "duration_label": "3:18",
+          "duration_sec": 198,
+          "status": "planned",
+          "thumbnail_url": "",
+          "video_url": "",
+          "chapters": [
+            {"t": 0, "title": "Intro"},
+            {"t": 4.2, "title": "The problem"},
+            {"t": 23.0, "title": "The standing route"},
+            {"t": 49.2, "title": "The driver's night"},
+            {"t": 72.2, "title": "Flags, live"},
+            {"t": 86.4, "title": "Dispatch decides"},
+            {"t": 99.2, "title": "The audit"},
+            {"t": 126.4, "title": "Wait time"},
+            {"t": 149.6, "title": "Who adds miles"},
+            {"t": 164.4, "title": "Twenty-five stores"},
+            {"t": 181.3, "title": "Close"}
+          ]
+        },
+        {
           "id": "demo-jag-route-integrity",
           "title": "Route Integrity for Pharmacy Groups (Dec 8 cut, reviewed by Matt and Eric)",
           "description": "Locked routes, a driver's reason behind every deviation, dispatch decisions on each flag, the route audit and the 25-store group view: only approved miles reach the invoice.",
