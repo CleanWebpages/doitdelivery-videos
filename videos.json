@@ -67,6 +67,18 @@
           "status": "planned",
           "thumbnail_url": "",
           "video_url": ""
+        },
+        {
+          "id": "wt-courier-az",
+          "title": "Courier A to Z",
+          "description": "A courier's day from the first order to the invoice: customers, new orders, route planning, standing routes, the driver's phone at each stop, live tracking, flags and the route audit, GPS-checked wait, billing and the team.",
+          "roles": ["all"],
+          "type": "walkthrough",
+          "duration_label": "3:35",
+          "duration_sec": 215,
+          "status": "planned",
+          "thumbnail_url": "",
+          "video_url": ""
         }
       ]
     },
