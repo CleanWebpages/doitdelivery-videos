@@ -452,6 +452,19 @@
           "help_keys": ["customers.pricing"]
         },
         {
+          "id": "task-surcharges",
+          "title": "Weekend, holiday and minimum charges",
+          "description": "Set surcharges and fees on top of your client rates, for everyone or one customer.",
+          "roles": ["courier"],
+          "type": "task",
+          "duration_label": "~40 sec",
+          "duration_sec": 40,
+          "status": "planned",
+          "thumbnail_url": "",
+          "video_url": "",
+          "help_keys": ["billing.surcharges"]
+        },
+        {
           "id": "task-customer-export",
           "title": "Export your customers",
           "description": "To get your customer list into a spreadsheet, open Customers, filter it if you like, and click Export CSV.",
