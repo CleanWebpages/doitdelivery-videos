@@ -918,9 +918,10 @@
       "videos": [
         {
           "id": "feat-billing-dashboard",
-          "title": "Billing Dashboard Overview",
-          "description": "High-level billing summary: revenue, outstanding invoices, and payout totals.",
-          "roles": ["lab-company", "pharmacy"],
+          "title": "Billing overview: earnings and transactions",
+          "description": "Pick a period, read the revenue, fee and driver earnings cards and charts, and export every delivery from Transactions.",
+          "roles": ["lab-company", "pharmacy", "courier"],
+          "help_keys": ["billing.overview", "billing.transactions"],
           "type": "feature",
           "duration_label": "~45 sec",
           "duration_sec": 45,
@@ -942,9 +943,10 @@
         },
         {
           "id": "feat-billing-recon",
-          "title": "Billing Reconciliation",
-          "description": "Reconciling client charges against completed deliveries for the billing period.",
-          "roles": ["lab-company", "pharmacy"],
+          "title": "Reconciliation: billed against driver pay",
+          "description": "Check every delivery was billed, see the margin on each, and confirm what drivers or couriers are owed.",
+          "roles": ["lab-company", "pharmacy", "courier"],
+          "help_keys": ["billing.recon"],
           "type": "feature",
           "duration_label": "~30 sec",
           "duration_sec": 30,
