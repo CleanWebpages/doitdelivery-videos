@@ -128,16 +128,42 @@
         },
         {
           "id": "task-driver-pay",
-          "title": "Set a driver's pay",
-          "description": "Each driver can have their own pay.",
+          "title": "Set driver pay for a customer",
+          "description": "Contractors are paid by customer: set it on the customer's Driver pay tab.",
           "roles": ["courier", "pharmacy", "lab-company"],
           "type": "task",
-          "duration_label": "~55 sec",
-          "duration_sec": 55,
+          "duration_label": "~63 sec",
+          "duration_sec": 63,
           "status": "planned",
           "thumbnail_url": "",
           "video_url": "",
-          "help_keys": ["drivers.pay"]
+          "help_keys": ["drivers.pay", "customers.driver_pay"]
+        },
+        {
+          "id": "task-route-billing",
+          "title": "Set billing and pay on a standing route",
+          "description": "What a standing route bills, what the driver earns, and what each run came to.",
+          "roles": ["courier", "pharmacy", "lab-company"],
+          "type": "task",
+          "duration_label": "~58 sec",
+          "duration_sec": 58,
+          "status": "planned",
+          "thumbnail_url": "",
+          "video_url": "",
+          "help_keys": ["routes.billing"]
+        },
+        {
+          "id": "task-pay-control",
+          "title": "Keep driver pay in check",
+          "description": "Who can change driver pay, the approval limit, pay changes on an order, and pay periods.",
+          "roles": ["courier", "pharmacy", "lab-company"],
+          "type": "task",
+          "duration_label": "~50 sec",
+          "duration_sec": 50,
+          "status": "planned",
+          "thumbnail_url": "",
+          "video_url": "",
+          "help_keys": ["pay.control"]
         },
         {
           "id": "task-driver-agreement",
