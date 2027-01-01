@@ -193,8 +193,8 @@
         },
         {
           "id": "feat-client-rates",
-          "title": "Client rates: what customers pay and drivers earn",
-          "description": "Client Rates is where you set what each customer is charged and what drivers are paid.",
+          "title": "Client rates: what customers pay",
+          "description": "Client Rates is where you set what each customer is charged. Driver pay is set on the customer's Driver pay tab.",
           "roles": ["courier", "pharmacy", "lab-company"],
           "type": "task",
           "duration_label": "~44 sec",
